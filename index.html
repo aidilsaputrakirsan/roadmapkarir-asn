@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap Karir ASN - Aidil Saputra Kirsan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root {
+    --bg-dark: #0a0f1a;
+    --bg-card: #111827;
+    --accent-gold: #f6c744;
+    --accent-blue: #3b82f6;
+    --accent-emerald: #10b981;
+    --accent-rose: #f43f5e;
+    --accent-violet: #8b5cf6;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border: #1e293b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg-dark); color: var(--text-primary); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; scroll-behavior: smooth; }
+  .noise-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 1000; }
+  #particle-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .glow-orb { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.08; pointer-events: none; z-index: 0; }
+  .go1 { width: 500px; height: 500px; background: var(--accent-blue); top: -100px; right: -100px; }
+  .go2 { width: 400px; height: 400px; background: var(--accent-gold); bottom: 20%; left: -100px; }
+  .go3 { width: 350px; height: 350px; background: var(--accent-violet); top: 50%; right: 10%; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; position: relative; z-index: 1; }
+  .header { text-align: center; margin-bottom: 60px; animation: fadeInDown 0.8s ease-out; }
+  .header-badge { display: inline-block; background: linear-gradient(135deg, var(--accent-gold), #d4a017); color: #0a0f1a; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; padding: 8px 20px; border-radius: 50px; margin-bottom: 24px; }
+  .profile-photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; object-position: center 15%; border: 4px solid var(--accent-gold); margin-bottom: 20px; box-shadow: 0 0 40px rgba(246,199,68,0.25); transition: transform 0.3s, box-shadow 0.3s; }
+  .profile-photo:hover { transform: scale(1.05); box-shadow: 0 0 60px rgba(246,199,68,0.4); }
+  .header h1 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 56px); font-weight: 900; line-height: 1.1; margin-bottom: 12px; background: linear-gradient(135deg, #fff 0%, var(--accent-gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .header .subtitle { font-size: 18px; color: var(--text-secondary); font-weight: 300; margin-bottom: 8px; }
+  .header .name-title { font-size: 15px; color: var(--accent-gold); font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+  .header .meta-info { display: flex; justify-content: center; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
+  .meta-chip { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 8px 16px; border-radius: 10px; font-size: 13px; color: var(--text-secondary); transition: background 0.3s, border-color 0.3s; }
+  .meta-chip:hover { background: rgba(246,199,68,0.08); border-color: rgba(246,199,68,0.2); }
+  .meta-chip i { width: 16px; height: 16px; }
+  .timeline-section { position: relative; }
+  .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--accent-gold), var(--accent-blue), var(--accent-emerald), var(--accent-violet), var(--accent-rose)); border-radius: 3px; transform: translateX(-50%); }
+  .phase { position: relative; margin-bottom: 60px; display: flex; align-items: flex-start; animation: fadeInUp 0.6s ease-out both; }
+  .phase:nth-child(odd) { flex-direction: row; }
+  .phase:nth-child(even) { flex-direction: row-reverse; }
+  .phase:nth-child(1) { animation-delay: 0.1s; }
+  .phase:nth-child(2) { animation-delay: 0.2s; }
+  .phase:nth-child(3) { animation-delay: 0.3s; }
+  .phase:nth-child(4) { animation-delay: 0.4s; }
+  .phase:nth-child(5) { animation-delay: 0.5s; }
+  .phase-content { width: 45%; padding: 0 20px; }
+  .phase-center { width: 10%; display: flex; justify-content: center; position: relative; z-index: 2; }
+  .phase-dot { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; border: 3px solid; position: relative; background: var(--bg-dark); }
+  .phase-dot::after { content: ''; position: absolute; width: 68px; height: 68px; border-radius: 50%; border: 1px solid; opacity: 0.3; animation: pulse 3s ease-in-out infinite; }
+  .phase-spacer { width: 45%; }
+  .phase-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+  .phase-card:hover { transform: translateY(-4px); }
+  .phase-gold .phase-card:hover { box-shadow: 0 20px 60px rgba(246,199,68,0.12), 0 0 0 1px rgba(246,199,68,0.15); }
+  .phase-blue .phase-card:hover { box-shadow: 0 20px 60px rgba(59,130,246,0.12), 0 0 0 1px rgba(59,130,246,0.15); }
+  .phase-emerald .phase-card:hover { box-shadow: 0 20px 60px rgba(16,185,129,0.12), 0 0 0 1px rgba(16,185,129,0.15); }
+  .phase-violet .phase-card:hover { box-shadow: 0 20px 60px rgba(139,92,246,0.12), 0 0 0 1px rgba(139,92,246,0.15); }
+  .phase-rose .phase-card:hover { box-shadow: 0 20px 60px rgba(244,63,94,0.12), 0 0 0 1px rgba(244,63,94,0.15); }
+  .phase-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .phase-year { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .phase-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .phase-jabatan { font-size: 14px; font-weight: 500; margin-bottom: 16px; opacity: 0.8; }
+  .detail-grid { display: grid; gap: 12px; }
+  .detail-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; background: rgba(255,255,255,0.03); border-radius: 10px; border: 1px solid rgba(255,255,255,0.04); transition: background 0.25s, border-color 0.25s; }
+  .detail-item:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.08); }
+  .detail-icon { flex-shrink: 0; margin-top: 2px; opacity: 0.8; }
+  .detail-icon i { width: 18px; height: 18px; }
+  .detail-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 2px; }
+  .detail-value { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+  .phase-gold .phase-dot { border-color: var(--accent-gold); color: var(--accent-gold); }
+  .phase-gold .phase-dot::after { border-color: var(--accent-gold); }
+  .phase-gold .phase-card::before { background: linear-gradient(90deg, var(--accent-gold), transparent); }
+  .phase-gold .phase-year { color: var(--accent-gold); }
+  .phase-gold .detail-icon { color: var(--accent-gold); }
+  .phase-blue .phase-dot { border-color: var(--accent-blue); color: var(--accent-blue); }
+  .phase-blue .phase-dot::after { border-color: var(--accent-blue); }
+  .phase-blue .phase-card::before { background: linear-gradient(90deg, var(--accent-blue), transparent); }
+  .phase-blue .phase-year { color: var(--accent-blue); }
+  .phase-blue .detail-icon { color: var(--accent-blue); }
+  .phase-emerald .phase-dot { border-color: var(--accent-emerald); color: var(--accent-emerald); }
+  .phase-emerald .phase-dot::after { border-color: var(--accent-emerald); }
+  .phase-emerald .phase-card::before { background: linear-gradient(90deg, var(--accent-emerald), transparent); }
+  .phase-emerald .phase-year { color: var(--accent-emerald); }
+  .phase-emerald .detail-icon { color: var(--accent-emerald); }
+  .phase-violet .phase-dot { border-color: var(--accent-violet); color: var(--accent-violet); }
+  .phase-violet .phase-dot::after { border-color: var(--accent-violet); }
+  .phase-violet .phase-card::before { background: linear-gradient(90deg, var(--accent-violet), transparent); }
+  .phase-violet .phase-year { color: var(--accent-violet); }
+  .phase-violet .detail-icon { color: var(--accent-violet); }
+  .phase-rose .phase-dot { border-color: var(--accent-rose); color: var(--accent-rose); }
+  .phase-rose .phase-dot::after { border-color: var(--accent-rose); }
+  .phase-rose .phase-card::before { background: linear-gradient(90deg, var(--accent-rose), transparent); }
+  .phase-rose .phase-year { color: var(--accent-rose); }
+  .phase-rose .detail-icon { color: var(--accent-rose); }
+  .vision-box { margin-top: 40px; background: linear-gradient(135deg, rgba(246,199,68,0.08), rgba(139,92,246,0.08)); border: 1px solid rgba(246,199,68,0.2); border-radius: 20px; padding: 40px; text-align: center; animation: fadeInUp 0.8s ease-out 0.7s both; }
+  .vision-icon { margin-bottom: 16px; color: var(--accent-gold); }
+  .vision-icon i { width: 48px; height: 48px; }
+  .vision-box h3 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; margin-bottom: 8px; background: linear-gradient(135deg, var(--accent-gold), #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .vision-box p { color: var(--text-secondary); font-size: 15px; line-height: 1.7; max-width: 600px; margin: 0 auto; }
+  .footer { text-align: center; margin-top: 50px; padding-top: 30px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; font-family: 'JetBrains Mono', monospace; animation: fadeInUp 0.6s ease-out 0.9s both; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(1.15); opacity: 0.1; } }
+  @media (max-width: 768px) {
+    .timeline-line { left: 28px; }
+    .phase { flex-direction: column !important; padding-left: 70px; }
+    .phase-content { width: 100%; padding: 0; }
+    .phase-spacer { display: none; }
+    .phase-center { width: auto; position: absolute; left: 0; top: 0; }
+    .phase-dot { width: 44px; height: 44px; font-size: 18px; }
+    .phase-dot::after { width: 56px; height: 56px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="particle-canvas"></canvas>
+<div class="noise-overlay"></div>
+<div class="glow-orb go1"></div>
+<div class="glow-orb go2"></div>
+<div class="glow-orb go3"></div>
+<div class="container">
+  <div class="header">
+    <div class="header-badge">Roadmap Pengembangan Karir ASN</div><br>
+    <img src="foto.png" alt="Foto Aidil Saputra Kirsan" class="profile-photo">
+    <h1>Menuju Guru Besar</h1>
+    <p class="subtitle">Perjalanan Karir Dosen — Sistem Informasi</p>
+    <p class="name-title">Aidil Saputra Kirsan, S.ST., M.Tr.Kom</p>
+    <div class="meta-info">
+      <div class="meta-chip"><i data-lucide="map-pin"></i> Gol. III/a – Penata Muda</div>
+      <div class="meta-chip"><i data-lucide="graduation-cap"></i> Dosen Prodi Sistem Informasi</div>
+      <div class="meta-chip"><i data-lucide="calendar"></i> Timeline: 2026 – 2059</div>
+      <div class="meta-chip"><i data-lucide="user"></i> Usia ~32 tahun (2026)</div>
+    </div>
+  </div>
+  <div class="timeline-section">
+    <div class="timeline-line"></div>
+
+    <!-- FASE 1 -->
+    <div class="phase phase-gold">
+      <div class="phase-content">
+        <div class="phase-card">
+          <div class="phase-year">2026 – 2028 · Usia 32–34</div>
+          <div class="phase-title">Fase Fondasi</div>
+          <div class="phase-jabatan" style="color:var(--accent-gold)">Asisten Ahli · III/a → III/b</div>
+          <div class="detail-grid">
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="target"></i></span><div><div class="detail-label">Target Pencapaian</div><div class="detail-value">Publikasi 2 jurnal nasional terakreditasi (Sinta 2–3); Juara 1 Dosen Berprestasi tingkat institusi; Hibah Penelitian Dosen Pemula (PDP)</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="badge-check"></i></span><div><div class="detail-label">Sertifikasi Kompetensi</div><div class="detail-value">Sertifikasi Pendidik Dosen (Serdos); CCNA / CompTIA Security+; Oracle Certified Professional (OCP)</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="book-open"></i></span><div><div class="detail-label">Pelatihan</div><div class="detail-value">PEKERTI & Applied Approach (AA); Pelatihan Metodologi Penelitian; Workshop Penulisan Jurnal Internasional</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="plane"></i></span><div><div class="detail-label">Pendidikan</div><div class="detail-value">Persiapan S3: TOEFL/IELTS & riset beasiswa (AAS Australia / MEXT Jepang / LPDP)</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phase-center"><div class="phase-dot">01</div></div>
+      <div class="phase-spacer"></div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="phase phase-blue">
+      <div class="phase-content">
+        <div class="phase-card">
+          <div class="phase-year">2028 – 2032 · Usia 34–38</div>
+          <div class="phase-title">Fase Studi Doktoral (S3)</div>
+          <div class="phase-jabatan" style="color:var(--accent-blue)">Tugas Belajar · III/b → III/c</div>
+          <div class="detail-grid">
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="target"></i></span><div><div class="detail-label">Target Pencapaian</div><div class="detail-value">Gelar Ph.D. / Dr. bidang Information Systems / Computer Science dari universitas di Australia atau Jepang; 3 publikasi jurnal internasional (Scopus Q1–Q2)</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="trophy"></i></span><div><div class="detail-label">Penghargaan Target</div><div class="detail-value">Best Paper Award di konferensi internasional (IEEE/ACM); Outstanding Research Student Award</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="badge-check"></i></span><div><div class="detail-label">Sertifikasi</div><div class="detail-value">AWS Certified Solutions Architect / Google Cloud Professional; Certified Data Science Professional</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="globe"></i></span><div><div class="detail-label">Networking & Kolaborasi</div><div class="detail-value">Membangun jejaring riset internasional; Co-author dengan profesor universitas ternama; Presenter di konferensi internasional</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phase-center"><div class="phase-dot">02</div></div>
+      <div class="phase-spacer"></div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="phase phase-emerald">
+      <div class="phase-content">
+        <div class="phase-card">
+          <div class="phase-year">2032 – 2040 · Usia 38–46</div>
+          <div class="phase-title">Fase Akselerasi</div>
+          <div class="phase-jabatan" style="color:var(--accent-emerald)">Lektor · III/c → III/d</div>
+          <div class="detail-grid">
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="target"></i></span><div><div class="detail-label">Target Pencapaian</div><div class="detail-value">Kenaikan jabatan ke Lektor; 5+ publikasi jurnal internasional bereputasi; Ketua Tim Penelitian; HKI/Paten minimal 2 produk inovasi</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="award"></i></span><div><div class="detail-label">Penghargaan Target</div><div class="detail-value">Dosen Berprestasi tingkat Kopertis/LLDIKTI; ASN Inspiratif / ASN of The Year tingkat instansi; Penerima Hibah Penelitian Terapan</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="users"></i></span><div><div class="detail-label">Pelatihan Kepemimpinan</div><div class="detail-value">Pelatihan Kepemimpinan Administrator (PKA); Diklat Manajemen Pendidikan Tinggi; Leadership Academy for Educators</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="shield-check"></i></span><div><div class="detail-label">Sertifikasi</div><div class="detail-value">CISSP (Certified Information Systems Security Professional); PMP (Project Management Professional); Asesor BAN-PT</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phase-center"><div class="phase-dot">03</div></div>
+      <div class="phase-spacer"></div>
+    </div>
+
+    <!-- FASE 4 -->
+    <div class="phase phase-violet">
+      <div class="phase-content">
+        <div class="phase-card">
+          <div class="phase-year">2040 – 2050 · Usia 46–56</div>
+          <div class="phase-title">Fase Kepemimpinan</div>
+          <div class="phase-jabatan" style="color:var(--accent-violet)">Lektor Kepala · IV/a → IV/b</div>
+          <div class="detail-grid">
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="target"></i></span><div><div class="detail-label">Target Pencapaian</div><div class="detail-value">Jabatan Lektor Kepala; Kaprodi / Wakil Dekan; H-Index Scopus ≥ 10; 15+ publikasi internasional kumulatif; Visiting Professor di luar negeri</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="medal"></i></span><div><div class="detail-label">Penghargaan Target</div><div class="detail-value">Satyalancana Karya Satya (20 tahun); Dosen Berprestasi Nasional; ASN of The Year tingkat Nasional</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="book-open"></i></span><div><div class="detail-label">Pelatihan</div><div class="detail-value">Pelatihan Kepemimpinan Pengawas (PKP); Diklat Manajerial Eselon III; International Fellowship Program</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="landmark"></i></span><div><div class="detail-label">Kontribusi Nasional</div><div class="detail-value">Reviewer jurnal internasional; Narasumber kebijakan IT nasional; Pembina start-up mahasiswa; Konsultan transformasi digital pemerintah</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phase-center"><div class="phase-dot">04</div></div>
+      <div class="phase-spacer"></div>
+    </div>
+
+    <!-- FASE 5 -->
+    <div class="phase phase-rose">
+      <div class="phase-content">
+        <div class="phase-card">
+          <div class="phase-year">2050 – 2059 · Usia 56–65 (Pensiun)</div>
+          <div class="phase-title">Fase Legacy</div>
+          <div class="phase-jabatan" style="color:var(--accent-rose)">Guru Besar (Profesor) · IV/c → IV/e</div>
+          <div class="detail-grid">
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="crown"></i></span><div><div class="detail-label">Target Pencapaian</div><div class="detail-value">Pengukuhan Guru Besar / Profesor; Dekan / Wakil Rektor; H-Index ≥ 20; Orasi Ilmiah Guru Besar; Buku referensi nasional/internasional</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="star"></i></span><div><div class="detail-label">Penghargaan Target</div><div class="detail-value">Satyalancana Karya Satya (30 tahun); Penghargaan Riset Nasional; Tokoh IT Nasional; Profesor Emeritus</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="globe-2"></i></span><div><div class="detail-label">Legacy & Kontribusi</div><div class="detail-value">Promotor/Ko-Promotor disertasi S3; Pendiri pusat riset/center of excellence; Editor-in-Chief jurnal ilmiah; Kontributor kebijakan pendidikan tinggi nasional</div></div></div>
+            <div class="detail-item"><span class="detail-icon"><i data-lucide="graduation-cap"></i></span><div><div class="detail-label">Pendidikan Berkelanjutan</div><div class="detail-value">Post-doctoral fellowship; Sabbatical research di universitas mitra internasional; Menulis buku teks Sistem Informasi berbahasa Indonesia</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phase-center"><div class="phase-dot">05</div></div>
+      <div class="phase-spacer"></div>
+    </div>
+  </div>
+
+  <div class="vision-box">
+    <div class="vision-icon"><i data-lucide="trophy"></i></div>
+    <h3>Visi Akhir: Profesor Sistem Informasi Berkelas Dunia</h3>
+    <p>Menjadi Guru Besar yang menghasilkan karya ilmiah berdampak global, mencetak generasi talenta digital Indonesia, dan berkontribusi nyata dalam transformasi digital nasional — membawa nama Indonesia di kancah akademik internasional.</p>
+  </div>
+
+  <div class="footer">
+    <p>Roadmap Karir ASN — Aidil Saputra Kirsan, S.ST., M.Tr.Kom · Dibuat Februari 2026</p>
+    <p style="margin-top:6px;opacity:0.6">Tugas Individu 2 — Pengembangan Karir ASN</p>
+    <p style="margin-top:14px;"><i data-lucide="globe" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:6px;color:var(--accent-gold);"></i><span style="opacity:0.5">Akses online:</span> <a href="https://myst-tech.com/roadmapkarir-asn" target="_blank" style="color:var(--accent-gold);text-decoration:none;border-bottom:1px dashed rgba(246,199,68,0.4);padding-bottom:1px;transition:border-color 0.3s;">myst-tech.com/roadmapkarir-asn</a></p>
+  </div>
+</div>
+<script>lucide.createIcons();</script>
+<script>
+(function() {
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles, mouse = { x: null, y: null };
+  const COLORS = [
+    { r: 246, g: 199, b: 68 },
+    { r: 59, g: 130, b: 246 },
+    { r: 139, g: 92, b: 246 },
+    { r: 16, g: 185, b: 129 }
+  ];
+  const MAX_DIST = 180;
+  const PARTICLE_COUNT = Math.min(120, Math.floor(window.innerWidth * window.innerHeight / 10000));
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = document.documentElement.scrollHeight;
+  }
+
+  function createParticle() {
+    const c = COLORS[Math.floor(Math.random() * COLORS.length)];
+    return {
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 3 + 1.5,
+      color: c,
+      alpha: Math.random() * 0.5 + 0.2
+    };
+  }
+
+  function init() {
+    resize();
+    particles = [];
+    for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(createParticle());
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const scrollY = window.scrollY;
+    const viewTop = scrollY;
+    const viewBottom = scrollY + window.innerHeight;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+
+      if (p.y < viewTop - MAX_DIST || p.y > viewBottom + MAX_DIST) continue;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + p.color.r + ',' + p.color.g + ',' + p.color.b + ',' + p.alpha + ')';
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const dx = p.x - q.x;
+        const dy = p.y - q.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < MAX_DIST) {
+          const opacity = (1 - dist / MAX_DIST) * 0.22;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = 'rgba(' + p.color.r + ',' + p.color.g + ',' + p.color.b + ',' + opacity + ')';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+
+      if (mouse.x !== null) {
+        const dx = p.x - mouse.x;
+        const dy = p.y - (mouse.y + scrollY);
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 200) {
+          const opacity = (1 - dist / 200) * 0.25;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y + scrollY);
+          ctx.strokeStyle = 'rgba(246,199,68,' + opacity + ')';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('mousemove', function(e) { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('mouseleave', function() { mouse.x = null; mouse.y = null; });
+  window.addEventListener('resize', function() { resize(); });
+  window.addEventListener('scroll', function() {
+    canvas.height = document.documentElement.scrollHeight;
+  }, { passive: true });
+
+  init();
+  draw();
+})();
+</script>
+</body>
+</html>
